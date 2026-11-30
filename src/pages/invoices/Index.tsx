@@ -534,14 +534,20 @@ const InvoicesPage = () => {
             className={`${floatingLayerClass} w-36`}
           >
             {STATUSES.map((status, i) => {
-              const current = selectedStatusInvoice.status === status;
+              const invoiceStatus = selectedStatusInvoice.status;
+              const current = invoiceStatus === status;
+              const allowed =
+                current ||
+                invoiceStatus === "draft" ||
+                (invoiceStatus === "sent" && (status === "draft" || status === "paid")) ||
+                (invoiceStatus === "overdue" && status === "paid");
               return (
                 <button
                   key={status}
                   role="menuitemradio"
                   aria-checked={current}
                   autoFocus={i === 0}
-                  disabled={submitting || (!current && (status === "draft" || selectedStatusInvoice.status === "paid" || (selectedStatusInvoice.status !== "draft" && status !== "paid")))}
+                  disabled={submitting || !allowed}
                   onClick={(e) => {
                     e.stopPropagation();
                     if (current) closeMenus();
