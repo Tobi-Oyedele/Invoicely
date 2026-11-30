@@ -139,7 +139,7 @@ export const invoiceCreateInputSchema = z.object({
 });
 export type InvoiceCreateInput = z.infer<typeof invoiceCreateInputSchema>;
 
-export const invoiceStatusInputSchema = z.object({ status: z.enum(["sent", "paid"]) });
+export const invoiceStatusInputSchema = z.object({ status: z.enum(["draft", "sent", "paid"]) });
 
 export const forgotPasswordInputSchema = z.object({ email: emailSchema });
 export const resetPasswordInputSchema = z.object({

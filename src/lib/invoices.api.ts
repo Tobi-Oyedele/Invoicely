@@ -108,7 +108,7 @@ export async function createInvoice(input: InvoiceCreateInput): Promise<ApiInvoi
 
 export async function updateInvoiceStatus(id: string, status: string): Promise<ApiInvoice> {
   const input = invoiceStatusInputSchema.safeParse({status});
-  if (!input.success) throw new Error("Choose Sent or Paid. Issued invoices cannot return to Draft.");
+  if (!input.success) throw new Error("Choose Draft, Sent, or Paid.");
   try {
     const response = await http.patch<unknown>(`/invoices/${encodeURIComponent(id)}/status`, input.data);
     const result = singleInvoiceResponseSchema.safeParse(response.data);
